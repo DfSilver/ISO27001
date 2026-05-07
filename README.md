@@ -1,115 +1,59 @@
-# Motorcycle API & Security Objectives App
+# GovTech360 - Plataforma de Auditoría ISO 27001
 
-Este proyecto contiene dos componentes:
+GovTech360 es una solución integral diseñada para facilitar la auditoría, gestión y cumplimiento de la norma internacional de seguridad de la información **ISO 27001:2022**. Esta plataforma permite a las organizaciones automatizar el seguimiento de riesgos, controles y objetivos de seguridad.
 
-1. Una API REST para datos de motocicletas que clasifica las motocicletas por Nombre, Modelo, Marca y Velocidad.
-2. Una aplicación de escritorio para gestionar Objetivos de Seguridad alineados con ISO 27001:2022.
+## Componentes del Proyecto
 
-## Project Structure
+La plataforma se divide en tres herramientas especializadas:
 
-```
-├── src/
-│   ├── index.js                  # Main API entry point
-│   ├── models/
-│   │   ├── motorcycle.js         # Motorcycle data model
-│   │   └── securityObjective.js   # Security objective data model
-│   └── routes/
-│       ├── motorcycles.js        # API routes for motorcycles
-│       └── securityObjectives.js  # API routes for security objectives
-├── security_objectives_app.py     # Python desktop app for security objectives
-├── requirements.txt               # Python dependencies
-├── package.json                   # Node.js dependencies
-└── README.md
-```
+1. **Dashboard Web (GovTech360)**:
+   - Visualización de cumplimiento ISO 27001 en tiempo real.
+   - Gestión interactiva de la Matriz de Riesgos (Metodología MAGERIT).
+   - Seguimiento de Controles de Seguridad.
+   - Alineación con marcos de trabajo COBIT 5 y Balanced Scorecard (BSC).
 
-## API Endpoints
+2. **Gestión de Objetivos de Seguridad**:
+   - Aplicación para definir y monitorear objetivos específicos de seguridad.
+   - Alineación directa con la tríada CIA (Confidencialidad, Integridad y Disponibilidad).
+   - Mapeo con controles CIS (Center for Internet Security).
 
-### Get all motorcycles
-```
-GET /api/motorcycles
-```
+3. **Indicadores de Progreso y Eficacia SGSI**:
+   - Monitoreo de indicadores basados en el marco NIST CSF.
+   - Gráficos interactivos de cumplimiento y desempeño.
 
-### Get motorcycle by ID
-```
-GET /api/motorcycles/:id
-```
+## Estructura de Ramas (Git Flow)
 
-### Create a new motorcycle
-```
-POST /api/motorcycles
-```
-Request body:
-```json
-{
-  "name": "Ninja",
-  "model": "2023",
-  "brand": "Kawasaki",
-  "velocity": 300
-}
-```
+Para una gestión profesional del desarrollo, el repositorio utiliza la siguiente estructura de ramas:
 
-### Update a motorcycle
-```
-PUT /api/motorcycles/:id
-```
-Request body (include only fields to update):
-```json
-{
-  "velocity": 320
-}
-```
+- **main**: Contiene únicamente el **ejecutable (.exe)** listo para producción. No contiene código fuente.
+- **Development**: Rama principal de desarrollo donde reside el código fuente completo.
+- **Feature**: Utilizada para el desarrollo de nuevas funcionalidades específicas.
+- **Release**: Rama de preparación para versiones estables antes de pasar a producción.
 
-### Delete a motorcycle
-```
-DELETE /api/motorcycles/:id
-```
+## Requisitos del Sistema
 
-## Security Objectives App
+- **Para el ejecutable**: Windows 10/11.
+- **Para desarrollo**:
+  - Python 3.10 o superior.
+  - Librerías: Flask, Pandas, Plotly, Matplotlib, OpenPyXL.
 
-La aplicación de Objetivos de Seguridad es una herramienta de escritorio desarrollada en Python con Tkinter que permite gestionar los objetivos específicos de la política de seguridad alineados con el modelo CIA y la norma ISO 27001:2022.
+## Instalación y Uso (Desarrollo)
 
-### Características
-
-- Visualización de objetivos de seguridad en formato tabular
-- Adición, edición y eliminación de objetivos
-- Clasificación por alineación CIA (Confidencialidad, Integridad, Disponibilidad)
-- Asociación con controles específicos de ISO 27001:2022
-- Guardado y carga de datos en formato JSON
-
-### Requisitos
-
-- Python 3.6 o superior
-- Tkinter (incluido en la mayoría de instalaciones de Python)
-
-### Ejecución
-
-```
-pip install -r requirements.txt
-python security_objectives_app.py
-```
-
-## Installation
-
-1. Clone the repository
-2. Install dependencies:
+1. Clonar el repositorio en la rama `Development`.
+2. Crear y activar un entorno virtual:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
-   npm install
+3. Instalar dependencias:
+   ```powershell
+   pip install -r requirements.txt
    ```
-3. Start the server:
-   ```
-   npm start
-   ```
-   Or for development with auto-reload:
-   ```
-   npm run dev
+4. Ejecutar la plataforma web:
+   ```powershell
+   python govtech360.py
    ```
 
-## Data Model
+## Licencia
 
-Each motorcycle has the following properties:
-
-- **id**: Unique identifier (auto-generated)
-- **name**: Name of the motorcycle
-- **model**: Model year
-- **brand**: Manufacturer brand
-- **velocity**: Maximum velocity in km/h
+Este proyecto es para uso exclusivo en auditorías de seguridad de la información bajo el estándar ISO 27001.

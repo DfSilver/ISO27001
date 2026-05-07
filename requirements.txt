@@ -1,8 +1,0 @@
-# Dependencias para la aplicación de Objetivos de Seguridad y GovTech360
-tkinter>=8.6.0  # Incluido en la mayoría de instalaciones de Python
-pillow>=9.0.0  # Para manejo avanzado de imágenes (opcional)
-flask>=2.0.0
-flask-wtf>=1.0.0
-plotly>=5.5.0
-pandas>=1.3.0
-openpyxl>=3.0.0

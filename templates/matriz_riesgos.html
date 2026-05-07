@@ -1,0 +1,428 @@
+{% extends 'base.html' %}
+
+{% block title %}Matriz de Riesgos MAGERIT - GovTech360{% endblock %}
+
+{% block extra_css %}
+<style>
+    .risk-matrix {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    
+    .risk-matrix th, .risk-matrix td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+    }
+    
+    .risk-matrix th {
+        background-color: #2c3e50;
+        color: white;
+    }
+    
+    .risk-very-high {
+        background-color: #e74c3c;
+        color: white;
+    }
+    
+    .risk-high {
+        background-color: #e67e22;
+        color: white;
+    }
+    
+    .risk-medium {
+        background-color: #f1c40f;
+    }
+    
+    .risk-low {
+        background-color: #2ecc71;
+        color: white;
+    }
+    
+    .risk-very-low {
+        background-color: #3498db;
+        color: white;
+    }
+    
+    .heatmap-cell {
+        width: 20%;
+        height: 80px;
+        text-align: center;
+        vertical-align: middle;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-exclamation-triangle me-2"></i>Matriz de Riesgos MAGERIT
+        </h1>
+        <p class="lead">Análisis y valoración de riesgos según metodología MAGERIT v3.0</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-table me-2"></i>Tabla de Riesgos
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Activo</th>
+                                <th>Amenaza</th>
+                                <th>Probabilidad</th>
+                                <th>Impacto</th>
+                                <th>Nivel de Riesgo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for riesgo in riesgos %}
+                            <tr>
+                                <td>{{ riesgo.activo }}</td>
+                                <td>{{ riesgo.amenaza }}</td>
+                                <td>
+                                    <select class="form-select probabilidad-select" data-row="{{ loop.index }}">
+                                        <option value="Baja" {% if riesgo.probabilidad == 'Baja' %}selected{% endif %}>Baja</option>
+                                        <option value="Media" {% if riesgo.probabilidad == 'Media' %}selected{% endif %}>Media</option>
+                                        <option value="Alta" {% if riesgo.probabilidad == 'Alta' %}selected{% endif %}>Alta</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-select impacto-select" data-row="{{ loop.index }}">
+                                        <option value="Bajo" {% if riesgo.impacto == 'Bajo' %}selected{% endif %}>Bajo</option>
+                                        <option value="Medio" {% if riesgo.impacto == 'Medio' %}selected{% endif %}>Medio</option>
+                                        <option value="Alto" {% if riesgo.impacto == 'Alto' %}selected{% endif %}>Alto</option>
+                                        <option value="Crítico" {% if riesgo.impacto == 'Crítico' %}selected{% endif %}>Crítico</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span id="nivel-riesgo-{{ loop.index }}" 
+                                          class="badge {% if riesgo.nivel == 'Muy Alto' %}bg-danger
+                                                      {% elif riesgo.nivel == 'Alto' %}bg-warning text-dark
+                                                      {% elif riesgo.nivel == 'Medio' %}bg-info text-dark
+                                                      {% else %}bg-success{% endif %}">
+                                        {{ riesgo.nivel }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary edit-risk-btn" data-bs-toggle="modal" data-bs-target="#editRiskModal" data-risk-id="{{ loop.index }}">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <button class="btn btn-success" id="add-risk-btn">
+                            <i class="fas fa-plus me-1"></i>Añadir Riesgo
+                        </button>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <button class="btn btn-primary" id="update-matrix-btn">
+                            <i class="fas fa-sync me-1"></i>Actualizar Matriz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-fire me-2"></i>Mapa de Calor
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="risk-matrix">
+                        <thead>
+                            <tr>
+                                <th colspan="2" rowspan="2"></th>
+                                <th colspan="4">Impacto</th>
+                            </tr>
+                            <tr>
+                                <th>Bajo</th>
+                                <th>Medio</th>
+                                <th>Alto</th>
+                                <th>Crítico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th rowspan="3" style="writing-mode: vertical-rl; transform: rotate(180deg);">Probabilidad</th>
+                                <th>Alta</th>
+                                <td class="heatmap-cell risk-medium">Medio</td>
+                                <td class="heatmap-cell risk-high">Alto</td>
+                                <td class="heatmap-cell risk-very-high">Muy Alto</td>
+                                <td class="heatmap-cell risk-very-high">Muy Alto</td>
+                            </tr>
+                            <tr>
+                                <th>Media</th>
+                                <td class="heatmap-cell risk-low">Bajo</td>
+                                <td class="heatmap-cell risk-medium">Medio</td>
+                                <td class="heatmap-cell risk-high">Alto</td>
+                                <td class="heatmap-cell risk-very-high">Muy Alto</td>
+                            </tr>
+                            <tr>
+                                <th>Baja</th>
+                                <td class="heatmap-cell risk-very-low">Muy Bajo</td>
+                                <td class="heatmap-cell risk-low">Bajo</td>
+                                <td class="heatmap-cell risk-medium">Medio</td>
+                                <td class="heatmap-cell risk-high">Alto</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div id="risk-count-chart" style="height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('exportar_excel') }}" class="btn btn-primary">
+            <i class="fas fa-file-excel me-1"></i>Exportar a Excel
+        </a>
+    </div>
+</div>
+
+<!-- Modal para añadir riesgo -->
+<div class="modal fade" id="addRiskModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Añadir Nuevo Riesgo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-risk-form">
+                    <div class="mb-3">
+                        <label for="activo" class="form-label">Activo</label>
+                        <input type="text" class="form-control" id="activo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="amenaza" class="form-label">Amenaza</label>
+                        <input type="text" class="form-control" id="amenaza" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="probabilidad" class="form-label">Probabilidad</label>
+                        <select class="form-select" id="probabilidad" required>
+                            <option value="Baja">Baja</option>
+                            <option value="Media">Media</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="impacto" class="form-label">Impacto</label>
+                        <select class="form-select" id="impacto" required>
+                            <option value="Bajo">Bajo</option>
+                            <option value="Medio">Medio</option>
+                            <option value="Alto">Alto</option>
+                            <option value="Crítico">Crítico</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="save-risk-btn">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para editar riesgo -->
+<div class="modal fade" id="editRiskModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Riesgo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-risk-form">
+                    <input type="hidden" id="edit-risk-id">
+                    <div class="mb-3">
+                        <label for="edit-activo" class="form-label">Activo</label>
+                        <input type="text" class="form-control" id="edit-activo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-amenaza" class="form-label">Amenaza</label>
+                        <input type="text" class="form-control" id="edit-amenaza" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-probabilidad" class="form-label">Probabilidad</label>
+                        <select class="form-select" id="edit-probabilidad" required>
+                            <option value="Baja">Baja</option>
+                            <option value="Media">Media</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-impacto" class="form-label">Impacto</label>
+                        <select class="form-select" id="edit-impacto" required>
+                            <option value="Bajo">Bajo</option>
+                            <option value="Medio">Medio</option>
+                            <option value="Alto">Alto</option>
+                            <option value="Crítico">Crítico</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger me-auto" id="delete-risk-btn">Eliminar</button>
+                <button type="button" class="btn btn-primary" id="update-risk-btn">Actualizar</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Actualizar nivel de riesgo al cambiar probabilidad o impacto
+        const updateRiskLevel = (row, probabilidad, impacto) => {
+            const nivelElement = document.getElementById(`nivel-riesgo-${row}`);
+            let nivel = 'Bajo';
+            let badgeClass = 'bg-success';
+            
+            if (probabilidad === 'Alta' && (impacto === 'Alto' || impacto === 'Crítico')) {
+                nivel = 'Muy Alto';
+                badgeClass = 'bg-danger';
+            } else if ((probabilidad === 'Alta' && impacto === 'Medio') || 
+                      (probabilidad === 'Media' && impacto === 'Alto') ||
+                      (probabilidad === 'Media' && impacto === 'Crítico')) {
+                nivel = 'Alto';
+                badgeClass = 'bg-warning text-dark';
+            } else if ((probabilidad === 'Alta' && impacto === 'Bajo') || 
+                      (probabilidad === 'Media' && impacto === 'Medio') ||
+                      (probabilidad === 'Baja' && impacto === 'Alto') ||
+                      (probabilidad === 'Baja' && impacto === 'Crítico')) {
+                nivel = 'Medio';
+                badgeClass = 'bg-info text-dark';
+            }
+            
+            nivelElement.textContent = nivel;
+            nivelElement.className = `badge ${badgeClass}`;
+        };
+        
+        // Event listeners para los selectores de probabilidad e impacto
+        document.querySelectorAll('.probabilidad-select, .impacto-select').forEach(select => {
+            select.addEventListener('change', function() {
+                const row = this.getAttribute('data-row');
+                const probabilidad = document.querySelector(`.probabilidad-select[data-row="${row}"]`).value;
+                const impacto = document.querySelector(`.impacto-select[data-row="${row}"]`).value;
+                updateRiskLevel(row, probabilidad, impacto);
+            });
+        });
+        
+        // Botón para añadir riesgo
+        document.getElementById('add-risk-btn').addEventListener('click', function() {
+            const modal = new bootstrap.Modal(document.getElementById('addRiskModal'));
+            modal.show();
+        });
+        
+        // Funcionalidad para el botón de editar riesgo
+        document.querySelectorAll('.edit-risk-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const riskId = this.getAttribute('data-risk-id');
+                const row = this.closest('tr');
+                
+                // Obtener los datos de la fila
+                const activo = row.cells[0].textContent.trim();
+                const amenaza = row.cells[1].textContent.trim();
+                const probabilidad = row.querySelector('.probabilidad-select').value;
+                const impacto = row.querySelector('.impacto-select').value;
+                
+                // Llenar el formulario de edición
+                document.getElementById('edit-risk-id').value = riskId;
+                document.getElementById('edit-activo').value = activo;
+                document.getElementById('edit-amenaza').value = amenaza;
+                document.getElementById('edit-probabilidad').value = probabilidad;
+                document.getElementById('edit-impacto').value = impacto;
+            });
+        });
+        
+        // Actualizar riesgo
+        document.getElementById('update-risk-btn').addEventListener('click', function() {
+            const riskId = document.getElementById('edit-risk-id').value;
+            const activo = document.getElementById('edit-activo').value;
+            const amenaza = document.getElementById('edit-amenaza').value;
+            const probabilidad = document.getElementById('edit-probabilidad').value;
+            const impacto = document.getElementById('edit-impacto').value;
+            
+            // Actualizar la fila en la tabla
+            const row = document.querySelector(`.edit-risk-btn[data-risk-id="${riskId}"]`).closest('tr');
+            row.cells[0].textContent = activo;
+            row.cells[1].textContent = amenaza;
+            row.querySelector('.probabilidad-select').value = probabilidad;
+            row.querySelector('.impacto-select').value = impacto;
+            
+            // Actualizar el nivel de riesgo
+            updateRiskLevel(riskId, probabilidad, impacto);
+            
+            // Cerrar el modal
+            bootstrap.Modal.getInstance(document.getElementById('editRiskModal')).hide();
+        });
+        
+        // Eliminar riesgo
+        document.getElementById('delete-risk-btn').addEventListener('click', function() {
+            const riskId = document.getElementById('edit-risk-id').value;
+            const row = document.querySelector(`.edit-risk-btn[data-risk-id="${riskId}"]`).closest('tr');
+            
+            // Eliminar la fila
+            row.remove();
+            
+            // Cerrar el modal
+            bootstrap.Modal.getInstance(document.getElementById('editRiskModal')).hide();
+        });
+        
+        // Gráfico de conteo de riesgos por nivel
+        const riskCounts = {
+            'Muy Alto': 1,
+            'Alto': 2,
+            'Medio': 1,
+            'Bajo': 0,
+            'Muy Bajo': 0
+        };
+        
+        const riskCountData = [{
+            x: Object.keys(riskCounts),
+            y: Object.values(riskCounts),
+            type: 'bar',
+            marker: {
+                color: ['#e74c3c', '#e67e22', '#f1c40f', '#2ecc71', '#3498db']
+            }
+        }];
+        
+        const riskCountLayout = {
+            title: 'Distribución de Riesgos por Nivel',
+            xaxis: { title: 'Nivel de Riesgo' },
+            yaxis: { title: 'Cantidad' }
+        };
+        
+        Plotly.newPlot('risk-count-chart', riskCountData, riskCountLayout);
+    });
+</script>
+{% endblock %}

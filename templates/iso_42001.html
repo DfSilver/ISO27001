@@ -1,0 +1,1123 @@
+{% extends "base.html" %}
+
+{% block title %}ISO/IEC 42001:2023 - Auditoría de IA{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">
+                    <i class="fas fa-robot me-2"></i>Auditoría de Inteligencia Artificial - ISO/IEC 42001:2023
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><strong>Taller Automotriz SmartService</strong></h5>
+                        <p><strong>Auditoría del Sistema de Gestión de Inteligencia Artificial (SGIA)</strong></p>
+                        <p><strong>Elaborado por:</strong> Daniel Moreno y Isabella Hernandez</p>
+                        <p><strong>Fecha:</strong> Octubre 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 1: Contexto de la organización -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-building me-2"></i>1. Contexto de la organización
+                </h4>
+            </div>
+            <div class="card-body">
+                <h5><i class="fas fa-cog me-2"></i>Naturaleza del taller</h5>
+                <p>El taller automotriz SmartService ofrece servicios de mantenimiento preventivo, diagnóstico electrónico, pintura y servicio al cliente personalizado.</p>
+                <p>Cuenta con sistemas digitalizados de control de clientes, software contable (SIIGO) y un sistema de cámaras de seguridad.</p>
+                
+                <h5><i class="fas fa-target me-2"></i>Objetivo de la implementación de IA</h5>
+                <p>Desarrollar un sistema de IA predictiva que permita:</p>
+                <ul>
+                    <li>Detectar fallas mecánicas antes de ocurrir (mantenimiento predictivo).</li>
+                    <li>Optimizar la gestión de inventarios de repuestos.</li>
+                    <li>Analizar patrones de comportamiento de clientes para mejorar atención y retención.</li>
+                </ul>
+
+                <h5><i class="fas fa-users me-2"></i>Partes interesadas</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Parte interesada</th>
+                                <th>Expectativas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dirección general</td>
+                                <td>Aumento de productividad y reducción de costos.</td>
+                            </tr>
+                            <tr>
+                                <td>Técnicos automotrices</td>
+                                <td>Herramientas inteligentes para diagnóstico rápido.</td>
+                            </tr>
+                            <tr>
+                                <td>Clientes</td>
+                                <td>Servicios confiables, rápidos y personalizados.</td>
+                            </tr>
+                            <tr>
+                                <td>Proveedores</td>
+                                <td>Transparencia en la demanda de repuestos.</td>
+                            </tr>
+                            <tr>
+                                <td>Entidades regulatorias</td>
+                                <td>Cumplimiento ético y responsable del uso de IA.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 2: Alcance del SGIA -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-crosshairs me-2"></i>2. Alcance del SGIA
+                </h4>
+            </div>
+            <div class="card-body">
+                <p>El SGIA aplica a <strong>todos los procesos donde se emplee IA o análisis automatizado de datos</strong>, incluyendo:</p>
+                <ul>
+                    <li>Diagnóstico electrónico de vehículos.</li>
+                    <li>Predicción de mantenimiento por IA.</li>
+                    <li>Registro y análisis de satisfacción del cliente.</li>
+                    <li>Control de inventarios automatizado.</li>
+                </ul>
+                <p>Quedan fuera del alcance los procesos totalmente manuales (pintura artesanal, atención directa al cliente sin IA).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 3: Política de IA responsable -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">
+                    <i class="fas fa-gavel me-2"></i>3. Política de IA responsable
+                </h4>
+            </div>
+            <div class="card-body">
+                <p>La organización se compromete a que todos los sistemas de IA sean:</p>
+                <ol>
+                    <li><strong>Transparentes</strong> – Se informará a los usuarios cuándo una decisión es asistida por IA.</li>
+                    <li><strong>Éticos</strong> – No se usarán datos que vulneren la privacidad del cliente.</li>
+                    <li><strong>Confiables</strong> – Los modelos se entrenarán con datos validados y revisados periódicamente.</li>
+                    <li><strong>Seguros</strong> – Cumplen con la ISO 27001 e integran controles de ciberseguridad.</li>
+                    <li><strong>Auditables</strong> – Cada predicción o decisión generada por la IA quedará registrada.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 4: Identificación de riesgos y oportunidades de la IA -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>4. Identificación de riesgos y oportunidades de la IA
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Riesgo</th>
+                                <th>Descripción</th>
+                                <th>Probabilidad</th>
+                                <th>Impacto</th>
+                                <th>Tratamiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sesgo algorítmico</td>
+                                <td>Modelo favorece ciertos diagnósticos erróneos.</td>
+                                <td>Media</td>
+                                <td>Alto</td>
+                                <td>Validación cruzada y revisión humana.</td>
+                            </tr>
+                            <tr>
+                                <td>Fuga de datos</td>
+                                <td>Robo de información de clientes durante entrenamiento IA.</td>
+                                <td>Alta</td>
+                                <td>Alto</td>
+                                <td>Cifrado, anonimización y control de acceso.</td>
+                            </tr>
+                            <tr>
+                                <td>Error predictivo</td>
+                                <td>Fallo del sistema al detectar una avería real.</td>
+                                <td>Media</td>
+                                <td>Alto</td>
+                                <td>Revisión manual y mantenimiento del modelo.</td>
+                            </tr>
+                            <tr>
+                                <td>Falta de transparencia</td>
+                                <td>Cliente no informado de decisiones automatizadas.</td>
+                                <td>Media</td>
+                                <td>Medio</td>
+                                <td>Política de divulgación clara.</td>
+                            </tr>
+                            <tr>
+                                <td>Dependencia tecnológica</td>
+                                <td>Pérdida de capacidades humanas.</td>
+                                <td>Baja</td>
+                                <td>Medio</td>
+                                <td>Capacitación continua y supervisión técnica.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 5: Gobernanza y roles dentro del SGIA -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-sitemap me-2"></i>5. Gobernanza y roles dentro del SGIA
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Rol</th>
+                                <th>Responsabilidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gerente general</td>
+                                <td>Aprobar políticas y recursos para el sistema de IA.</td>
+                            </tr>
+                            <tr>
+                                <td>Encargado de IA / Analista de datos</td>
+                                <td>Entrenar y validar modelos predictivos.</td>
+                            </tr>
+                            <tr>
+                                <td>Encargado de seguridad TI</td>
+                                <td>Integrar controles ISO 27001 y MAGERIT.</td>
+                            </tr>
+                            <tr>
+                                <td>Personal técnico</td>
+                                <td>Validar resultados del sistema antes de aplicarlos.</td>
+                            </tr>
+                            <tr>
+                                <td>Auditor interno de IA</td>
+                                <td>Evaluar cumplimiento de la ISO 42001 cada 6 meses.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 6: Ciclo de vida del sistema de IA (EDITABLE) -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-recycle me-2"></i>6. Ciclo de vida del sistema de IA
+                </h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-light text-dark">Editable</span>
+                    <button class="btn btn-sm btn-light" id="addLifecycleBtn"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Actividad</th>
+                                <th>Control</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Diseño</td>
+                                <td>Definición de objetivos del modelo y recolección de datos.</td>
+                                <td>Revisión ética y técnica.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Desarrollo</td>
+                                <td>Entrenamiento del modelo con datos del taller.</td>
+                                <td>Pruebas controladas y documentación.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="2">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Implementación</td>
+                                <td>Integración con sistemas internos (SIIGO, base de datos).</td>
+                                <td>Autorización del comité TI.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="3">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Uso</td>
+                                <td>Diagnóstico predictivo en vehículos.</td>
+                                <td>Registro y trazabilidad de decisiones.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="4">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Monitoreo</td>
+                                <td>Evaluación de desempeño del modelo.</td>
+                                <td>Indicadores y alertas automáticas.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="5">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Retiro o actualización</td>
+                                <td>Sustitución de modelos obsoletos.</td>
+                                <td>Validación y archivo del historial.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editLifecycleModal" 
+                                            data-lifecycle-id="6">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 7: Indicadores del SGIA (EDITABLE) -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>7. Indicadores del SGIA
+                </h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-light text-dark">Editable</span>
+                    <button class="btn btn-sm btn-light" id="addIndicatorBtn"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Indicador</th>
+                                <th>Métrica</th>
+                                <th>Meta</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Precisión de predicciones IA</td>
+                                <td>% de aciertos en diagnósticos</td>
+                                <td>> 90%</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-indicator-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editIndicatorModal" 
+                                            data-indicator-id="1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Cumplimiento ético</td>
+                                <td>% de decisiones transparentes</td>
+                                <td>100%</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-indicator-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editIndicatorModal" 
+                                            data-indicator-id="2">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Incidentes de seguridad IA</td>
+                                <td>Casos registrados</td>
+                                <td>0 por trimestre</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-indicator-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editIndicatorModal" 
+                                            data-indicator-id="3">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Capacitación del personal</td>
+                                <td>% de empleados formados en IA responsable</td>
+                                <td>100%</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-indicator-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editIndicatorModal" 
+                                            data-indicator-id="4">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Revisión de modelos</td>
+                                <td>Frecuencia de actualizaciones</td>
+                                <td>Cada 3 meses</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-indicator-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editIndicatorModal" 
+                                            data-indicator-id="5">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Sección 7B: Gráficos de indicadores SGIA (Tiempo real) -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-wave-square me-2"></i>Gráficos en tiempo real (SGIA)
+                </h4>
+                <span class="badge bg-light text-dark">Auto-actualización</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <div id="sgiaPrecisionChart" style="height: 320px;"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div id="sgiaComplianceChart" style="height: 320px;"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div id="sgiaTrainingChart" style="height: 320px;"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div id="sgiaRevisionsChart" style="height: 320px;"></div>
+                    </div>
+                    <div class="col-12">
+                        <div id="sgiaIncidentsChart" style="height: 320px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para editar indicadores -->
+<div class="modal fade" id="editIndicatorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Indicador SGIA</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editIndicatorForm">
+                    <div class="mb-3">
+                        <label for="indicatorName" class="form-label">Indicador</label>
+                        <input type="text" class="form-control" id="indicatorName">
+                    </div>
+                    <div class="mb-3">
+                        <label for="indicatorMetric" class="form-label">Métrica</label>
+                        <input type="text" class="form-control" id="indicatorMetric">
+                    </div>
+                    <div class="mb-3">
+                        <label for="indicatorTarget" class="form-label">Meta</label>
+                        <input type="text" class="form-control" id="indicatorTarget">
+                    </div>
+                    <!-- Nuevo: valor actual para reflejar en gráficos -->
+                    <div class="mb-3">
+                        <label for="indicatorValue" class="form-label">Valor actual</label>
+                        <input type="number" class="form-control" id="indicatorValue" step="any" min="0">
+                        <small class="text-muted">Use 0..1 para porcentajes; entero para incidentes.</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-info" id="saveIndicatorBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 8: Evaluación de cumplimiento ISO/IEC 42001 (EDITABLE) -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-check-circle me-2"></i>8. Evaluación de cumplimiento ISO/IEC 42001
+                </h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-light text-dark">Editable</span>
+                    <button class="btn btn-sm btn-light" id="addEvaluationBtn"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Nuevo: alerta dinámica de incumplimientos -->
+                <div id="isoEvaluationAlert" class="mb-3"></div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Requisito</th>
+                                <th>Cumplimiento</th>
+                                <th>Evidencia</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Política de IA responsable</td>
+                                <td><span class="badge bg-success">Cumple</span></td>
+                                <td>Documento aprobado por gerencia.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success edit-evaluation-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editEvaluationModal" 
+                                            data-evaluation-id="1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Roles y responsabilidades</td>
+                                <td><span class="badge bg-success">Cumple</span></td>
+                                <td>Organigrama SGIA.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success edit-evaluation-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editEvaluationModal" 
+                                            data-evaluation-id="2">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Evaluación de riesgos IA</td>
+                                <td><span class="badge bg-success">Cumple</span></td>
+                                <td>Matriz de riesgos (MAGERIT extendida).</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success edit-evaluation-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editEvaluationModal" 
+                                            data-evaluation-id="3">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Transparencia y explicabilidad</td>
+                                <td><span class="badge bg-warning text-dark">Parcial</span></td>
+                                <td>Se requiere capacitación al cliente.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success edit-evaluation-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editEvaluationModal" 
+                                            data-evaluation-id="4">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Supervisión humana</td>
+                                <td><span class="badge bg-success">Cumple</span></td>
+                                <td>Validación técnica previa a cada diagnóstico.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success edit-evaluation-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editEvaluationModal" 
+                                            data-evaluation-id="5">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección 9: Plan de mejora continua -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-arrow-up me-2"></i>9. Plan de mejora continua
+                </h4>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Implementar panel interno de auditoría IA (dashboard de transparencia).</li>
+                    <li>Realizar auditorías trimestrales de desempeño algorítmico.</li>
+                    <li>Desarrollar código ético de IA firmado por todo el personal.</li>
+                    <li>Incorporar trazabilidad automatizada en los registros SIIGO e IA.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para editar ciclo de vida -->
+<div class="modal fade" id="editLifecycleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Etapa del Ciclo de Vida</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editLifecycleForm">
+                    <div class="mb-3">
+                        <label for="lifecycleStage" class="form-label">Etapa</label>
+                        <input type="text" class="form-control" id="lifecycleStage" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lifecycleActivity" class="form-label">Actividad</label>
+                        <textarea class="form-control" id="lifecycleActivity" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lifecycleControl" class="form-label">Control</label>
+                        <textarea class="form-control" id="lifecycleControl" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="saveLifecycleBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para editar evaluación -->
+<div class="modal fade" id="editEvaluationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Evaluación de Cumplimiento</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editEvaluationForm">
+                    <div class="mb-3">
+                        <label for="evaluationRequirement" class="form-label">Requisito</label>
+                        <input type="text" class="form-control" id="evaluationRequirement" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="evaluationCompliance" class="form-label">Cumplimiento</label>
+                        <select class="form-control" id="evaluationCompliance">
+                            <option value="Cumple">Cumple</option>
+                            <option value="Parcial">Parcial</option>
+                            <option value="No Cumple">No Cumple</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="evaluationEvidence" class="form-label">Evidencia</label>
+                        <textarea class="form-control" id="evaluationEvidence" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success" id="saveEvaluationBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Datos para las secciones editables
+const lifecycleData = {
+    1: { stage: "Diseño", activity: "Definición de objetivos del modelo y recolección de datos.", control: "Revisión ética y técnica." },
+    2: { stage: "Desarrollo", activity: "Entrenamiento del modelo con datos del taller.", control: "Pruebas controladas y documentación." },
+    3: { stage: "Implementación", activity: "Integración con sistemas internos (SIIGO, base de datos).", control: "Autorización del comité TI." },
+    4: { stage: "Uso", activity: "Diagnóstico predictivo en vehículos.", control: "Registro y trazabilidad de decisiones." },
+    5: { stage: "Monitoreo", activity: "Evaluación de desempeño del modelo.", control: "Indicadores y alertas automáticas." },
+    6: { stage: "Retiro o actualización", activity: "Sustitución de modelos obsoletos.", control: "Validación y archivo del historial." }
+};
+
+const indicatorData = {
+    1: { name: "Precisión de predicciones IA", metric: "% de aciertos en diagnósticos", target: "> 90%" },
+    2: { name: "Cumplimiento ético", metric: "% de decisiones transparentes", target: "100%" },
+    3: { name: "Incidentes de seguridad IA", metric: "Casos registrados", target: "0 por trimestre" },
+    4: { name: "Capacitación del personal", metric: "% de empleados formados en IA responsable", target: "100%" },
+    5: { name: "Revisión de modelos", metric: "Frecuencia de actualizaciones", target: "Cada 3 meses" }
+};
+
+const evaluationData = {
+    1: { requirement: "Política de IA responsable", compliance: "Cumple", evidence: "Documento aprobado por gerencia." },
+    2: { requirement: "Roles y responsabilidades", compliance: "Cumple", evidence: "Organigrama SGIA." },
+    3: { requirement: "Evaluación de riesgos IA", compliance: "Cumple", evidence: "Matriz de riesgos (MAGERIT extendida)." },
+    4: { requirement: "Transparencia y explicabilidad", compliance: "Parcial", evidence: "Se requiere capacitación al cliente." },
+    5: { requirement: "Supervisión humana", compliance: "Cumple", evidence: "Validación técnica previa a cada diagnóstico." }
+};
+
+// Funcionalidad para editar ciclo de vida
+document.querySelectorAll('.edit-lifecycle-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.getAttribute('data-lifecycle-id');
+        const data = lifecycleData[id];
+        
+        document.getElementById('lifecycleStage').value = data.stage;
+        document.getElementById('lifecycleActivity').value = data.activity;
+        document.getElementById('lifecycleControl').value = data.control;
+        
+        document.getElementById('saveLifecycleBtn').setAttribute('data-id', id);
+    });
+});
+
+document.getElementById('saveLifecycleBtn').addEventListener('click', function() {
+    const id = this.getAttribute('data-id');
+    const activity = document.getElementById('lifecycleActivity').value;
+    const control = document.getElementById('lifecycleControl').value;
+    
+    // Actualizar los datos
+    lifecycleData[id].activity = activity;
+    lifecycleData[id].control = control;
+    
+    // Actualizar la tabla
+    const row = document.querySelector(`[data-lifecycle-id="${id}"]`).closest('tr');
+    row.cells[1].textContent = activity;
+    row.cells[2].textContent = control;
+    
+    // Cerrar modal
+    bootstrap.Modal.getInstance(document.getElementById('editLifecycleModal')).hide();
+});
+
+// Funcionalidad para editar indicadores
+document.querySelectorAll('.edit-indicator-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.getAttribute('data-indicator-id');
+        const data = indicatorData[id];
+        
+        document.getElementById('indicatorName').value = data.name;
+        document.getElementById('indicatorMetric').value = data.metric;
+        document.getElementById('indicatorTarget').value = data.target;
+        
+        // Nuevo: precargar valor actual
+        if (window.indicatorValues && window.indicatorValues[id] !== undefined) {
+            document.getElementById('indicatorValue').value = window.indicatorValues[id];
+        } else {
+            document.getElementById('indicatorValue').value = '';
+        }
+        document.getElementById('saveIndicatorBtn').setAttribute('data-id', id);
+    });
+});
+
+document.getElementById('saveIndicatorBtn').addEventListener('click', function() {
+    const id = this.getAttribute('data-id');
+    const name = document.getElementById('indicatorName').value;
+    const metric = document.getElementById('indicatorMetric').value;
+    const target = document.getElementById('indicatorTarget').value;
+    const valueStr = document.getElementById('indicatorValue').value;
+    const value = valueStr !== '' ? parseFloat(valueStr) : undefined;
+    
+    // Actualizar los datos de la tabla (metas textuales)
+    indicatorData[id].name = name;
+    indicatorData[id].metric = metric;
+    indicatorData[id].target = target;
+    const row = document.querySelector(`[data-indicator-id="${id}"]`).closest('tr');
+    row.cells[0].textContent = name;
+    row.cells[1].textContent = metric;
+    row.cells[2].textContent = target;
+
+    // Persistir en backend para reflejar en gráficos
+    const payload = { name, metric };
+    if (value !== undefined && !Number.isNaN(value)) payload.value = value;
+    fetch(`/actualizar_indicador_sgia/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(resp => {
+        if (resp && resp.updated) {
+            window.indicatorValues = window.indicatorValues || {};
+            window.indicatorValues[id] = resp.updated.value;
+            // Actualizar gráficos inmediatamente
+            updateSgiaCharts([resp.updated]);
+        }
+    })
+    .catch(err => console.error('Error actualizando indicador SGIA:', err));
+    
+    // Cerrar modal
+    bootstrap.Modal.getInstance(document.getElementById('editIndicatorModal')).hide();
+});
+
+// --- Gráficos SGIA: inicialización y actualización ---
+function initSgiaCharts() {
+    // Precisión IA (%)
+    Plotly.newPlot('sgiaPrecisionChart', [{
+        type: 'indicator', mode: 'gauge+number', value: 0,
+        title: { text: 'Precisión IA (%)' },
+        gauge: { axis: { range: [0, 100] }, bar: { color: '#0d6efd' } }
+    }], { margin: { t: 30, b: 0, l: 40, r: 40 } });
+
+    // Cumplimiento ético (%)
+    Plotly.newPlot('sgiaComplianceChart', [{
+        type: 'indicator', mode: 'gauge+number', value: 0,
+        title: { text: 'Cumplimiento ético (%)' },
+        gauge: { axis: { range: [0, 100] }, bar: { color: '#198754' } }
+    }], { margin: { t: 30, b: 0, l: 40, r: 40 } });
+
+    // Capacitación (%)
+    Plotly.newPlot('sgiaTrainingChart', [{
+        type: 'indicator', mode: 'gauge+number', value: 0,
+        title: { text: 'Capacitación (%)' },
+        gauge: { axis: { range: [0, 100] }, bar: { color: '#fd7e14' } }
+    }], { margin: { t: 30, b: 0, l: 40, r: 40 } });
+
+    // Revisiones por trimestre (0..3)
+    Plotly.newPlot('sgiaRevisionsChart', [{
+        type: 'indicator', mode: 'gauge+number', value: 0,
+        title: { text: 'Revisiones por trimestre' },
+        gauge: { axis: { range: [0, 3] }, bar: { color: '#6610f2' } }
+    }], { margin: { t: 30, b: 0, l: 40, r: 40 } });
+
+    // Incidentes de seguridad (serie temporal)
+    Plotly.newPlot('sgiaIncidentsChart', [{
+        type: 'scatter', mode: 'lines+markers', x: [], y: [],
+        line: { color: '#dc3545', width: 3 }, name: 'Incidentes'
+    }], {
+        title: 'Incidentes de seguridad IA',
+        xaxis: { title: 'Tiempo' }, yaxis: { title: 'Casos', rangemode: 'tozero' },
+        margin: { t: 40, b: 40, l: 50, r: 20 }
+    });
+}
+
+function updateSgiaCharts(indicators) {
+    if (!indicators) return;
+    indicators.forEach(ind => {
+        const id = ind.id;
+        const value = ind.value;
+        const now = new Date();
+        sgiaHistory[id].push({ t: now, v: value });
+        if (sgiaHistory[id].length > 50) sgiaHistory[id].shift();
+
+        if (id === 1) { // Precisión IA (%) en 0..1 -> 0..100
+            Plotly.update('sgiaPrecisionChart', { value: [Math.round(value * 100)] }, {}, [0]);
+        } else if (id === 2) { // Cumplimiento ético (%)
+            Plotly.update('sgiaComplianceChart', { value: [Math.round(value * 100)] }, {}, [0]);
+        } else if (id === 4) { // Capacitación (%)
+            Plotly.update('sgiaTrainingChart', { value: [Math.round(value * 100)] }, {}, [0]);
+        } else if (id === 5) { // Revisiones por trimestre
+            Plotly.update('sgiaRevisionsChart', { value: [value] }, {}, [0]);
+        } else if (id === 3) { // Incidentes: actualizar serie temporal
+            const x = sgiaHistory[3].map(p => p.t);
+            const y = sgiaHistory[3].map(p => p.v);
+            Plotly.react('sgiaIncidentsChart', [{
+                type: 'scatter', mode: 'lines+markers', x: x, y: y,
+                line: { color: '#dc3545', width: 3 }, name: 'Incidentes'
+            }], {
+                title: 'Incidentes de seguridad IA',
+                xaxis: { title: 'Tiempo' }, yaxis: { title: 'Casos', rangemode: 'tozero' },
+                margin: { t: 40, b: 40, l: 50, r: 20 }
+            });
+        }
+    });
+}
+
+// Historial para serie temporal y soporte de gauges
+const sgiaHistory = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+
+// Cargar inicial y enlazar auto-actualización
+document.addEventListener('DOMContentLoaded', function() {
+    initSgiaCharts();
+    fetchIndicators();
+    fetchEvaluation();
+    setInterval(fetchIndicators, 5000);
+});
+
+// Obtener indicadores del backend y actualizar gráficos + modal values
+function fetchIndicators() {
+    fetch('/api/sgia_indicators')
+        .then(res => res.json())
+        .then(data => {
+            if (!data || !data.indicators) return;
+            window.indicatorValues = window.indicatorValues || {};
+            data.indicators.forEach(ind => {
+                window.indicatorValues[ind.id] = ind.value;
+                if (!Array.isArray(sgiaHistory[ind.id])) sgiaHistory[ind.id] = [];
+            });
+            updateSgiaCharts(data.indicators);
+        })
+        .catch(err => console.error('Error al obtener indicadores SGIA:', err));
+}
+
+// Obtener evaluación ISO y renderizar alerta de cumplimiento
+function fetchEvaluation() {
+    fetch('/api/iso_evaluation')
+        .then(res => res.json())
+        .then(data => {
+            if (!data || !data.items) return;
+            // Sincroniza en memoria para edición
+            data.items.forEach(item => {
+                evaluationData[item.id] = {
+                    requirement: item.requirement,
+                    compliance: item.compliance,
+                    evidence: item.evidence
+                };
+            });
+            renderEvaluationAlert(data.items);
+        })
+        .catch(err => console.error('Error al obtener evaluación ISO:', err));
+}
+
+// Mostrar alerta dinámica de cumplimiento/incumplimiento
+function renderEvaluationAlert(items) {
+    const alertBox = document.getElementById('isoEvaluationAlert');
+    if (!alertBox) return;
+    const nonCompliant = items.filter(i => (i.compliance || '').toLowerCase() === 'no cumple');
+    const partial = items.filter(i => (i.compliance || '').toLowerCase() === 'parcial');
+    if (nonCompliant.length > 0) {
+        alertBox.className = 'alert alert-danger';
+        alertBox.innerHTML = `Se detectaron ${nonCompliant.length} requisito(s) en No Cumple. Revise evidencias.`;
+    } else if (partial.length > 0) {
+        alertBox.className = 'alert alert-warning';
+        alertBox.innerHTML = `Hay ${partial.length} requisito(s) con cumplimiento parcial. Planifique acciones de mejora.`;
+    } else {
+        alertBox.className = 'alert alert-success';
+        alertBox.innerHTML = 'Todos los requisitos cumplen. ¡Buen trabajo!';
+    }
+}
+
+// Handlers de edición de evaluación (prefill y guardado)
+document.querySelectorAll('.edit-evaluation-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = parseInt(this.getAttribute('data-evaluation-id'), 10);
+        const data = evaluationData[id];
+        document.getElementById('evaluationRequirement').value = data?.requirement || '';
+        document.getElementById('evaluationCompliance').value = data?.compliance || 'Cumple';
+        document.getElementById('evaluationEvidence').value = data?.evidence || '';
+        document.getElementById('saveEvaluationBtn').setAttribute('data-id', id);
+    });
+});
+
+// Guardar evaluación con persistencia backend para IDs conocidos
+document.getElementById('saveEvaluationBtn').addEventListener('click', function() {
+    const id = parseInt(this.getAttribute('data-id'), 10);
+    const compliance = document.getElementById('evaluationCompliance').value;
+    const evidence = document.getElementById('evaluationEvidence').value;
+    // Actualiza local
+    if (!evaluationData[id]) evaluationData[id] = { requirement: document.getElementById('evaluationRequirement').value };
+    evaluationData[id].compliance = compliance;
+    evaluationData[id].evidence = evidence;
+
+    // Actualiza tabla
+    const row = document.querySelector(`[data-evaluation-id="${id}"]`).closest('tr');
+    row.cells[1].innerHTML = compliance === 'Cumple' ? '<span class="badge bg-success">Cumple</span>' : (compliance === 'Parcial' ? '<span class="badge bg-warning text-dark">Parcial</span>' : '<span class="badge bg-danger">No Cumple</span>');
+    row.cells[2].textContent = evidence;
+
+    // Persistir solo para IDs existentes en backend (1..5)
+    if (id >= 1 && id <= 5) {
+        fetch(`/actualizar_evaluacion_iso/${id}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ compliance, evidence })
+        })
+        .then(res => res.json())
+        .then(resp => {
+            if (resp && resp.updated) {
+                fetchEvaluation();
+            }
+        })
+        .catch(err => console.error('Error actualizando evaluación ISO:', err));
+    } else {
+        // Para nuevas filas, re-renderiza alerta con los datos locales
+        const items = Object.entries(evaluationData).map(([key, v]) => ({ id: parseInt(key,10), requirement: v.requirement, compliance: v.compliance, evidence: v.evidence }));
+        renderEvaluationAlert(items);
+    }
+
+    // Cerrar modal
+    bootstrap.Modal.getInstance(document.getElementById('editEvaluationModal')).hide();
+});
+
+// Botón: Agregar nueva etapa del ciclo de vida
+const addLifecycleBtn = document.getElementById('addLifecycleBtn');
+if (addLifecycleBtn) {
+    addLifecycleBtn.addEventListener('click', function() {
+        const newId = Math.max(...Object.keys(lifecycleData).map(n => parseInt(n,10))) + 1;
+        lifecycleData[newId] = { stage: 'Nueva etapa', activity: '', control: '' };
+        // Agrega fila
+        const tbody = document.querySelector('#editLifecycleModal')?.closest('body')?.querySelectorAll('table')[3]?.querySelector('tbody') || document.querySelectorAll('tbody')[3];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${lifecycleData[newId].stage}</td>
+            <td>${lifecycleData[newId].activity}</td>
+            <td>${lifecycleData[newId].control}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-primary edit-lifecycle-btn" data-bs-toggle="modal" data-bs-target="#editLifecycleModal" data-lifecycle-id="${newId}">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </td>`;
+        // Inserta en la tabla de ciclo de vida (es la sección 6)
+        const lifecycleTableBody = document.querySelector('.card:has(.fa-recycle) tbody');
+        (lifecycleTableBody || tbody).appendChild(tr);
+        // Vincula evento para la nueva fila
+        tr.querySelector('.edit-lifecycle-btn').addEventListener('click', function() {
+            const id = this.getAttribute('data-lifecycle-id');
+            const data = lifecycleData[id];
+            document.getElementById('lifecycleStage').value = data.stage;
+            document.getElementById('lifecycleActivity').value = data.activity;
+            document.getElementById('lifecycleControl').value = data.control;
+            document.getElementById('saveLifecycleBtn').setAttribute('data-id', id);
+        });
+    });
+}
+
+// Guardar cambios de ciclo de vida ya existente (el handler de guardar ya está definido arriba)
+
+// Botón: Agregar nuevo indicador SGIA (solo tabla textual)
+const addIndicatorBtn = document.getElementById('addIndicatorBtn');
+if (addIndicatorBtn) {
+    addIndicatorBtn.addEventListener('click', function() {
+        const newId = Math.max(...Object.keys(indicatorData).map(n => parseInt(n,10))) + 1;
+        indicatorData[newId] = { name: 'Nuevo indicador', metric: '', target: '' };
+        const tbody = document.querySelector('.card:has(.fa-chart-bar) tbody');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${indicatorData[newId].name}</td>
+            <td>${indicatorData[newId].metric}</td>
+            <td>${indicatorData[newId].target}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-info edit-indicator-btn" data-bs-toggle="modal" data-bs-target="#editIndicatorModal" data-indicator-id="${newId}">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </td>`;
+        tbody.appendChild(tr);
+        // Vincula evento click para nueva fila
+        tr.querySelector('.edit-indicator-btn').addEventListener('click', function() {
+            const id = this.getAttribute('data-indicator-id');
+            const data = indicatorData[id];
+            document.getElementById('indicatorName').value = data.name;
+            document.getElementById('indicatorMetric').value = data.metric;
+            document.getElementById('indicatorTarget').value = data.target;
+            document.getElementById('indicatorValue').value = '';
+            document.getElementById('saveIndicatorBtn').setAttribute('data-id', id);
+        });
+    });
+}
+
+// Botón: Agregar nuevo requisito ISO (tabla textual)
+const addEvaluationBtn = document.getElementById('addEvaluationBtn');
+if (addEvaluationBtn) {
+    addEvaluationBtn.addEventListener('click', function() {
+        const newId = Math.max(...Object.keys(evaluationData).map(n => parseInt(n,10))) + 1;
+        evaluationData[newId] = { requirement: 'Nuevo requisito', compliance: 'Parcial', evidence: '' };
+        const tbody = document.querySelector('.card:has(.fa-check-circle) tbody');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${evaluationData[newId].requirement}</td>
+            <td><span class="badge bg-warning text-dark">Parcial</span></td>
+            <td>${evaluationData[newId].evidence}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-success edit-evaluation-btn" data-bs-toggle="modal" data-bs-target="#editEvaluationModal" data-evaluation-id="${newId}">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </td>`;
+        tbody.appendChild(tr);
+        // Vincular evento de edición para la nueva fila
+        tr.querySelector('.edit-evaluation-btn').addEventListener('click', function() {
+            const id = parseInt(this.getAttribute('data-evaluation-id'), 10);
+            const data = evaluationData[id];
+            document.getElementById('evaluationRequirement').value = data?.requirement || '';
+            document.getElementById('evaluationCompliance').value = data?.compliance || 'Cumple';
+            document.getElementById('evaluationEvidence').value = data?.evidence || '';
+            document.getElementById('saveEvaluationBtn').setAttribute('data-id', id);
+        });
+        // Refresca alerta con datos locales
+        const items = Object.entries(evaluationData).map(([key, v]) => ({ id: parseInt(key,10), requirement: v.requirement, compliance: v.compliance, evidence: v.evidence }));
+        renderEvaluationAlert(items);
+    });
+}
+</script>
+{% endblock %}

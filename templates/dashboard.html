@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - GovTech360{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-tachometer-alt me-2"></i>Dashboard COBIT & ISO 27001
+        </h1>
+        <p class="lead">Panel de control para la gestión de seguridad y gobierno de TI</p>
+    </div>
+</div>
+
+<!-- Tarjetas de resumen -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Controles ISO</h6>
+                        <h2 class="mb-0">{{ stats.total_controles }}</h2>
+                    </div>
+                    <i class="fas fa-tasks fa-2x"></i>
+                </div>
+                <div class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar bg-white" role="progressbar" style="width: {{ stats.porcentaje_cumplimiento }}%"></div>
+                </div>
+                <div class="small mt-2">{{ stats.porcentaje_cumplimiento }}% de cumplimiento</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Principios COBIT</h6>
+                        <h2 class="mb-0">{{ stats.principios_implementados }}</h2>
+                    </div>
+                    <i class="fas fa-book fa-2x"></i>
+                </div>
+                <div class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar bg-white" role="progressbar" style="width: {{ stats.porcentaje_principios }}%"></div>
+                </div>
+                <div class="small mt-2">{{ stats.porcentaje_principios }}% implementados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Riesgos Identificados</h6>
+                        <h2 class="mb-0">{{ stats.total_riesgos }}</h2>
+                    </div>
+                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                </div>
+                <div class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar bg-white" role="progressbar" style="width: {{ stats.porcentaje_riesgos_mitigados }}%"></div>
+                </div>
+                <div class="small mt-2">{{ stats.porcentaje_riesgos_mitigados }}% mitigados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Acciones Pendientes</h6>
+                        <h2 class="mb-0">{{ stats.acciones_pendientes }}</h2>
+                    </div>
+                    <i class="fas fa-clipboard-list fa-2x"></i>
+                </div>
+                <div class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar bg-white" role="progressbar" style="width: {{ stats.porcentaje_acciones_completadas }}%"></div>
+                </div>
+                <div class="small mt-2">{{ stats.porcentaje_acciones_completadas }}% completadas</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráficos principales -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-pie me-2"></i>Estado de Controles ISO 27001
+            </div>
+            <div class="card-body">
+                <div id="iso-controls-chart" style="height: 300px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-bar me-2"></i>Implementación de Principios COBIT
+            </div>
+            <div class="card-body">
+                <div id="cobit-principles-chart" style="height: 300px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Matriz de riesgos simplificada -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-exclamation-triangle me-2"></i>Matriz de Riesgos MAGERIT
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Activo</th>
+                                <th>Amenaza</th>
+                                <th>Probabilidad</th>
+                                <th>Impacto</th>
+                                <th>Nivel de Riesgo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for riesgo in riesgos %}
+                            <tr>
+                                <td>{{ riesgo.activo }}</td>
+                                <td>{{ riesgo.amenaza }}</td>
+                                <td>
+                                    <span class="badge {% if riesgo.probabilidad == 'Alta' %}bg-danger
+                                                      {% elif riesgo.probabilidad == 'Media' %}bg-warning
+                                                      {% else %}bg-success{% endif %}">
+                                        {{ riesgo.probabilidad }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if riesgo.impacto == 'Alto' %}bg-danger
+                                                      {% elif riesgo.impacto == 'Medio' %}bg-warning
+                                                      {% else %}bg-success{% endif %}">
+                                        {{ riesgo.impacto }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if riesgo.nivel == 'Crítico' %}bg-danger
+                                                      {% elif riesgo.nivel == 'Alto' %}bg-warning text-dark
+                                                      {% elif riesgo.nivel == 'Medio' %}bg-info text-dark
+                                                      {% else %}bg-success{% endif %}">
+                                        {{ riesgo.nivel }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if riesgo.estado == 'Mitigado' %}bg-success
+                                                      {% elif riesgo.estado == 'En proceso' %}bg-warning text-dark
+                                                      {% else %}bg-danger{% endif %}">
+                                        {{ riesgo.estado }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-end mt-3">
+                    <a href="{{ url_for('matriz_riesgos') }}" class="btn btn-primary">
+                        <i class="fas fa-search-plus me-1"></i>Ver Matriz Completa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Accesos rápidos -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-link me-2"></i>Accesos Rápidos
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('controles_iso') }}" class="btn btn-outline-primary w-100 py-3">
+                            <i class="fas fa-tasks fa-2x mb-2"></i><br>
+                            Controles ISO 27001
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('principios_cobit') }}" class="btn btn-outline-success w-100 py-3">
+                            <i class="fas fa-book fa-2x mb-2"></i><br>
+                            Principios COBIT
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('matriz_riesgos') }}" class="btn btn-outline-warning w-100 py-3">
+                            <i class="fas fa-exclamation-triangle fa-2x mb-2"></i><br>
+                            Matriz de Riesgos
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('reportes') }}" class="btn btn-outline-danger w-100 py-3">
+                            <i class="fas fa-file-pdf fa-2x mb-2"></i><br>
+                            Generar Reportes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Datos para el gráfico de controles ISO
+        const isoControlsData = {
+            'Cumple': 15,
+            'No cumple': 5,
+            'En progreso': 10
+        };
+        
+        const isoControlsChartData = [{
+            values: Object.values(isoControlsData),
+            labels: Object.keys(isoControlsData),
+            type: 'pie',
+            marker: {
+                colors: ['#2ecc71', '#e74c3c', '#f1c40f']
+            }
+        }];
+        
+        const isoControlsLayout = {
+            title: 'Estado de Controles ISO 27001',
+            height: 300,
+            margin: {t: 30, b: 0, l: 0, r: 0}
+        };
+        
+        Plotly.newPlot('iso-controls-chart', isoControlsChartData, isoControlsLayout);
+        
+        // Datos para el gráfico de principios COBIT
+        const cobitPrinciplesData = [{
+            x: ['Principio 1', 'Principio 2', 'Principio 3', 'Principio 4', 'Principio 5'],
+            y: [85, 70, 60, 90, 75],
+            type: 'bar',
+            marker: {
+                color: '#3498db'
+            }
+        }];
+        
+        const cobitPrinciplesLayout = {
+            title: 'Implementación de Principios COBIT (%)',
+            height: 300,
+            margin: {t: 30, b: 50, l: 50, r: 0},
+            xaxis: {
+                tickangle: -45
+            }
+        };
+        
+        Plotly.newPlot('cobit-principles-chart', cobitPrinciplesData, cobitPrinciplesLayout);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}Balanced Scorecard TI{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Balanced Scorecard TI</h1>
+    
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">Cuadro de Mando Integral para TI</h5>
+                </div>
+                <div class="card-body">
+                    <p>El Balanced Scorecard (BSC) para TI es una herramienta de gestión estratégica que permite alinear las actividades de TI con la visión y estrategia de la organización, mejorar la comunicación interna y externa, y monitorear el desempeño de TI en relación con los objetivos estratégicos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for item in bsc_items %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header {% if item.status == 'Óptimo' %}bg-success{% elif item.status == 'Aceptable' %}bg-warning{% else %}bg-danger{% endif %} text-white">
+                    <h5 class="card-title mb-0">{{ item.perspective }}</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Objetivo: {{ item.objective }}</h6>
+                    <p class="card-text">{{ item.description }}</p>
+                    
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar {% if item.status == 'Óptimo' %}bg-success{% elif item.status == 'Aceptable' %}bg-warning{% else %}bg-danger{% endif %}" 
+                             role="progressbar" 
+                             style="width: {{ item.completion }}%;" 
+                             aria-valuenow="{{ item.completion }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                            {{ item.completion }}%
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <span><strong>Meta:</strong> {{ item.target }}</span>
+                        <span><strong>Estado:</strong> 
+                            <span class="badge {% if item.status == 'Óptimo' %}bg-success{% elif item.status == 'Aceptable' %}bg-warning{% else %}bg-danger{% endif %}">
+                                {{ item.status }}
+                            </span>
+                        </span>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6>Indicadores Clave (KPIs):</h6>
+                    <ul>
+                        {% for kpi in item.kpis %}
+                        <li>{{ kpi }}</li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <h6>Iniciativas:</h6>
+                    <ul>
+                        {% for initiative in item.initiatives %}
+                        <li>{{ initiative }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ loop.index }}">
+                        Editar
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal para editar -->
+        <div class="modal fade" id="editModal{{ loop.index }}" tabindex="-1" aria-labelledby="editModalLabel{{ loop.index }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editModalLabel{{ loop.index }}">Editar {{ item.perspective }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="objective{{ loop.index }}" class="form-label">Objetivo</label>
+                                <input type="text" class="form-control" id="objective{{ loop.index }}" value="{{ item.objective }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="description{{ loop.index }}" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="description{{ loop.index }}" rows="3">{{ item.description }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="target{{ loop.index }}" class="form-label">Meta</label>
+                                <input type="text" class="form-control" id="target{{ loop.index }}" value="{{ item.target }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="completion{{ loop.index }}" class="form-label">Porcentaje de Cumplimiento</label>
+                                <input type="range" class="form-range" min="0" max="100" id="completion{{ loop.index }}" value="{{ item.completion }}">
+                                <div class="d-flex justify-content-between">
+                                    <span>0%</span>
+                                    <span>50%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">Mapa Estratégico</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header text-center">Financiera</div>
+                                <div class="card-body">
+                                    <ul class="list-group">
+                                        <li class="list-group-item">Optimizar costos de TI</li>
+                                        <li class="list-group-item">Maximizar valor de inversiones</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header text-center">Cliente</div>
+                                <div class="card-body">
+                                    <ul class="list-group">
+                                        <li class="list-group-item">Satisfacción de usuarios</li>
+                                        <li class="list-group-item">Alineación con negocio</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header text-center">Procesos Internos</div>
+                                <div class="card-body">
+                                    <ul class="list-group">
+                                        <li class="list-group-item">Eficiencia operativa</li>
+                                        <li class="list-group-item">Gestión de riesgos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-light mb-3">
+                                <div class="card-header text-center">Aprendizaje</div>
+                                <div class="card-body">
+                                    <ul class="list-group">
+                                        <li class="list-group-item">Innovación</li>
+                                        <li class="list-group-item">Desarrollo de competencias</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary">Generar Informe BSC</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
